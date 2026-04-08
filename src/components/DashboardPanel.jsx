@@ -1,4 +1,4 @@
-import { AlertTriangle, TrendingUp, Link, FileX, RotateCcw, Repeat, Type, GitBranch, ArrowDown } from 'lucide-react'
+import { AlertTriangle, TrendingUp, RotateCcw, Repeat, Type, GitBranch, ArrowDown, ExternalLink } from 'lucide-react'
 import { exportDashboardCSV, downloadCSV } from '../engine/analyzer'
 
 const DEPTH_COLORS = ['#1D9E75','#2BB885','#3FD197','#5ADBA7','#78E8BC','#9DF0CE','#C1F5E0','#D6F8EC','#E8FCF3','#F2FDF8','#94a3b8']
@@ -88,6 +88,11 @@ export default function DashboardPanel({ result }) {
             <div className="metric-label">Prof. moyenne</div>
             <div className={`metric-value ${summary.avgDepth <= 3 ? 'ok' : summary.avgDepth <= 5 ? 'warn' : 'danger'}`}>{summary.avgDepth}</div>
             <div className="metric-sub">Clics depuis home</div>
+          </div>
+          <div className="metric-card">
+            <div className="metric-label">Liens externes</div>
+            <div className={`metric-value info`}>{(summary.externalTotal || 0).toLocaleString()}</div>
+            <div className="metric-sub">{summary.externalDomains || 0} domaines</div>
           </div>
         </div>
       </div>
